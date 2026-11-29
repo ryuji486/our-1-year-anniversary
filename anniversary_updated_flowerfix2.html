@@ -1,0 +1,1243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>For My Lil Princess ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #f6b8cc;
+      --soft-pink: #ffe4ed;
+      --light-pink: #fff4f7;
+      --deep-pink: #c75c83;
+      --dark-pink: #8f405e;
+      --cream: #fffaf8;
+      --text: #684553;
+      --muted: #a77c8d;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 30px;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at top left, #ffe2ec 0%, transparent 45%),
+        radial-gradient(ellipse at bottom right, #fbd8e5 0%, transparent 45%),
+        var(--light-pink);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Floating hearts */
+
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      color: #e99bb7;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 0.55;
+      }
+
+      85% {
+        opacity: 0.4;
+      }
+
+      100% {
+        transform: translateY(-115vh) rotate(35deg);
+        opacity: 0;
+      }
+    }
+
+    /* Welcome screen */
+
+    .welcome {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tiny-label {
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 0.7rem;
+      color: var(--deep-pink);
+      margin-bottom: 24px;
+    }
+
+    .welcome h1 {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(4rem, 12vw, 7.5rem);
+      color: var(--deep-pink);
+      font-weight: 400;
+      line-height: 1.1;
+      text-shadow: 0 4px 20px #eaa2bc45;
+    }
+
+    .welcome .subtitle {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      color: var(--muted);
+      margin-top: 18px;
+      max-width: 440px;
+      line-height: 1.8;
+    }
+
+    .welcome-heart {
+      font-size: 2rem;
+      margin: 28px 0;
+      animation: heartbeat 1.8s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      15% {
+        transform: scale(1.18);
+      }
+
+      30% {
+        transform: scale(1);
+      }
+
+      45% {
+        transform: scale(1.12);
+      }
+    }
+
+    .open-button {
+      border: 1px solid #e7a0b9;
+      border-radius: 50px;
+      padding: 15px 32px;
+      background: #ffffffb8;
+      color: var(--deep-pink);
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 8px 25px #d88da51c;
+    }
+
+    .open-button:hover {
+      background: var(--deep-pink);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px #c75c8333;
+    }
+
+    .choice-buttons { display:flex; justify-content:center; align-items:center; gap:18px; min-height:70px; position:relative; margin-top:8px; }
+    .yes-button, .no-button { border:1px solid #e7a0b9; border-radius:50px; padding:14px 28px; background:#ffffffc7; color:var(--deep-pink); font-family:"DM Sans",sans-serif; font-size:.9rem; letter-spacing:1px; cursor:pointer; box-shadow:0 8px 25px #d88da51c; }
+    .yes-button:hover { background:var(--deep-pink); color:white; transform:translateY(-3px); }
+    .no-button { transition:left .18s ease, top .18s ease, transform .18s ease; }
+    .no-button:hover { cursor:default; }
+
+    .intro-page { display:none; min-height:100svh; padding:80px 16px 100px; position:relative; z-index:1; }
+    .intro-page.show { display:block; animation:introFade .9s ease both; }
+    @keyframes introFade { from {opacity:0; transform:translateY(20px)} to {opacity:1; transform:translateY(0)} }
+    .intro-heading { text-align:center; max-width:680px; margin:0 auto 42px; }
+    .intro-heading h2 { font-family:"Great Vibes",cursive; font-size:clamp(3rem,10vw,5rem); font-weight:400; color:var(--deep-pink); line-height:1.15; }
+    .intro-heading p { max-width:560px; margin:14px auto 0; color:var(--muted); line-height:1.8; font-family:"Playfair Display",serif; font-style:italic; }
+    .flip-grid { width:100%; max-width:1050px; margin:0 auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; perspective:1200px; }
+    .flip-card { height:430px; perspective:1200px; cursor:pointer; }
+    .flip-card-inner { position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .75s cubic-bezier(.2,.75,.2,1); }
+    .flip-card.flipped .flip-card-inner { transform:rotateY(180deg); }
+    .flip-face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border:1px solid #f1cbd9; border-radius:26px; overflow:hidden; background:#ffffffd9; box-shadow:0 18px 45px #c77d9718; }
+    .flip-front { display:flex; flex-direction:column; justify-content:flex-end; text-align:center; }
+    .flip-front img { width:100%; height:300px; object-fit:cover; display:block; }
+    .flip-front.no-image { justify-content:center; padding:30px; background:linear-gradient(145deg,#fff8fa,#ffe5ee); }
+    .card-icon { font-size:3rem; margin-bottom:20px; }
+    .flip-title { padding:18px 15px 20px; font-family:"Great Vibes",cursive; font-size:2.2rem; color:var(--deep-pink); background:#fffafc; }
+    .flip-hint { display:block; padding-bottom:16px; color:var(--muted); font-size:.72rem; letter-spacing:1.5px; text-transform:uppercase; background:#fffafc; }
+    .flip-back { transform:rotateY(180deg); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:34px; background:linear-gradient(145deg,#fff8fa,#ffe3ed); }
+    .flip-back .back-heart { font-size:2rem; margin-bottom:20px; }
+    .flip-back h3 { font-family:"Playfair Display",serif; font-size:1.45rem; font-weight:400; color:var(--dark-pink); margin-bottom:20px; }
+    .flip-back p { font-family:"Playfair Display",serif; font-style:italic; color:var(--text); line-height:1.9; font-size:.98rem; margin:0; }
+    .continue-wrap { text-align:center; margin-top:48px; }
+    .continue-button { border:1px solid #e7a0b9; border-radius:50px; padding:15px 32px; background:#ffffffc7; color:var(--deep-pink); font-family:"DM Sans",sans-serif; font-size:.9rem; letter-spacing:1px; cursor:pointer; box-shadow:0 8px 25px #d88da51c; transition:.3s ease; }
+    .continue-button:hover { background:var(--deep-pink); color:white; transform:translateY(-3px); }
+    #letter { display:none; }
+    #letter.show { display:block; animation:introFade .9s ease both; }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      font-size: 0.75rem;
+      color: #b98b9c;
+      letter-spacing: 2px;
+      animation: gentleBounce 2s infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(7px);
+      }
+    }
+
+    /* Main letter */
+
+    main {
+      position: relative;
+      z-index: 1;
+      padding: 20px 16px 80px;
+    }
+
+    .letter {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: clamp(35px, 7vw, 65px) clamp(22px, 6vw, 55px);
+      margin-bottom: 24px;
+      background: #ffffffb8;
+      border: 1px solid #f4d4df;
+      border-radius: 28px;
+      box-shadow: 0 15px 50px #c77d9710;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-label {
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.68rem;
+      color: var(--deep-pink);
+      margin-bottom: 18px;
+    }
+
+    .section h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 400;
+      text-align: center;
+      color: var(--dark-pink);
+      line-height: 1.35;
+      margin-bottom: 28px;
+    }
+
+    .section h2 em {
+      font-weight: 400;
+      color: var(--deep-pink);
+    }
+
+    .section p {
+      font-size: 0.98rem;
+      line-height: 2;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .script {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.2rem, 7vw, 3.5rem);
+      color: var(--deep-pink);
+      line-height: 1.4;
+    }
+
+    .divider {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin: 30px 0;
+      color: #d98aa6;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      width: 50px;
+      height: 1px;
+      background: #edc0cf;
+    }
+
+    /* Anniversary date */
+
+    .date-card {
+      max-width: 360px;
+      margin: 0 auto;
+      padding: 30px 20px;
+      text-align: center;
+      border: 1px solid #efc1d1;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #fff6f9, #ffe7ef);
+    }
+
+    .date-card .date-top {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .date-card .date-number {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.8rem, 10vw, 4.2rem);
+      color: var(--deep-pink);
+      line-height: 1.2;
+    }
+
+    .date-card .date-month {
+      font-family: "Playfair Display", serif;
+      font-size: 1.2rem;
+      color: var(--dark-pink);
+      margin-top: 5px;
+    }
+
+    .date-card .date-year {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      color: var(--muted);
+    }
+
+    /* Little things */
+
+    .little-things {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .little-card {
+      text-align: center;
+      padding: 22px 12px;
+      background: #fff4f7;
+      border: 1px solid #f6dce5;
+      border-radius: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .little-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .little-card .emoji {
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+    }
+
+    .little-card h3 {
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--dark-pink);
+      margin-bottom: 8px;
+    }
+
+    .little-card p {
+      font-size: 0.82rem;
+      line-height: 1.7;
+      margin: 0;
+      color: var(--muted);
+    }
+
+
+    /* Anniversary image keepsakes */
+    .keepsake-image { display:block; width:min(100%, 420px); margin:24px auto; padding:8px; background:#fffaf7; border:1px solid #f4d9e3; border-radius:18px; box-shadow:0 8px 22px rgba(180,105,135,.12); }
+    .keepsake-image img { display:block; width:100%; height:auto; border-radius:12px; }
+    .flower-decor { width:min(220px, 62%); margin:18px auto 24px; padding:6px; background:#fffaf7; border:1px solid #f4d9e3; border-radius:16px; box-shadow:0 6px 16px rgba(180,105,135,.10); }
+    .flower-decor img { width:100%; display:block; border-radius:11px; }
+    .cat-ending { width:min(230px, 65%); margin:28px auto 0; padding:8px; background:#fffaf7; border:1px solid #f4d9e3; border-radius:18px; box-shadow:0 8px 22px rgba(180,105,135,.12); }
+    .cat-ending img { width:100%; display:block; border-radius:12px; }
+
+    /* Quote */
+
+    .quote {
+      border-left: 2px solid #e8a4bc;
+      padding: 8px 0 8px 22px;
+      margin: 28px 0;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.9;
+      color: var(--deep-pink);
+    }
+
+    /* Final section */
+
+    .final-section {
+      text-align: center;
+      padding-top: 65px;
+      padding-bottom: 65px;
+      background: linear-gradient(145deg, #fff5f8, #ffe2ec);
+    }
+
+    .final-section h2 {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(3rem, 10vw, 5rem);
+      line-height: 1.3;
+      color: var(--deep-pink);
+      font-weight: 400;
+    }
+
+    .final-message {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 2;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .signature {
+      font-family: "Great Vibes", cursive;
+      font-size: 2.8rem;
+      color: var(--deep-pink);
+      margin-top: 35px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 15px 35px;
+      color: #b98b9c;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 480px) {
+      main {
+        padding-left: 11px;
+        padding-right: 11px;
+      }
+
+      .section {
+        border-radius: 22px;
+        padding: 35px 23px;
+      }
+
+      .section p {
+        font-size: 0.93rem;
+        line-height: 1.9;
+      }
+
+      .little-things {
+        gap: 10px;
+      }
+
+      .little-card {
+        padding: 18px 9px;
+      }
+
+      .little-card h3 {
+        font-size: 0.92rem;
+      }
+
+      .little-card p {
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (max-width:850px) { .flip-grid { grid-template-columns:1fr; max-width:500px; } .flip-card { height:450px; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+
+    /* The little love-letter envelope opening */
+    .welcome { overflow:hidden; }
+    .envelope-stage { width:min(100%,560px); display:flex; flex-direction:column; align-items:center; animation:stageFloat 4s ease-in-out infinite; }
+    .envelope-to { font-family:"Playfair Display",serif; font-style:italic; color:var(--dark-pink); font-size:1.15rem; margin:-8px 0 22px; }
+    .envelope-wrap { width:min(100%,420px); height:230px; position:relative; display:flex; align-items:center; justify-content:center; }
+    .envelope { width:250px; height:165px; position:relative; filter:drop-shadow(0 16px 18px #b968852b); perspective:900px; }
+    .envelope-back { position:absolute; inset:0; background:#f5b6ca; border-radius:9px; }
+    .envelope-front { position:absolute; inset:0; background:linear-gradient(145deg,#ffdce7,#f4b2c8); clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%); border-radius:8px; z-index:4; }
+    .envelope-flap { position:absolute; inset:0; background:#f9c8d8; clip-path:polygon(0 0,100% 0,50% 66%); transform-origin:top; transition:transform .8s ease; z-index:5; }
+    .envelope-letter { position:absolute; left:12px; right:12px; bottom:12px; height:125px; background:#fffaf8; border-radius:7px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--deep-pink); font-family:"Great Vibes",cursive; font-size:1.65rem; transition:transform .9s ease; z-index:2; box-shadow:0 2px 10px #8f405e12; }
+    .envelope-letter b { font-family:serif; font-size:1.2rem; margin-top:4px; }
+    .envelope-seal { position:absolute; z-index:6; left:50%; top:57%; transform:translate(-50%,-50%); width:36px; height:36px; border-radius:50%; display:grid; place-items:center; color:white; background:#d9799c; box-shadow:0 3px 9px #9c4c6b33; transition:opacity .3s ease; }
+    .teddy { position:absolute; z-index:7; font-size:3.5rem; filter:drop-shadow(0 5px 5px #8f405e1c); animation:teddyBob 2.8s ease-in-out infinite; }
+    .teddy-left { left:5px; bottom:27px; transform:rotate(-10deg); }
+    .teddy-right { right:5px; bottom:27px; animation-delay:.5s; transform:rotate(10deg) scaleX(-1); }
+    .envelope-note { color:var(--muted); font-family:"Playfair Display",serif; font-style:italic; line-height:1.7; margin:8px 0 20px; padding:0 12px; }
+    .envelope-hint { margin-top:16px; color:#b98b9c; font-size:.75rem; letter-spacing:.3px; }
+    .open-button { letter-spacing:.2px; font-weight:600; }
+    .open-button:active { transform:scale(.97); }
+    .welcome.opened .envelope-flap { transform:rotateX(180deg); z-index:1; }
+    .welcome.opened .envelope-letter { transform:translateY(-105px); z-index:6; }
+    .welcome.opened .envelope-seal { opacity:0; }
+    .welcome-content { display:none; width:100%; flex-direction:column; align-items:center; animation:contentPop .8s ease both; }
+    .welcome-content.show { display:flex; }
+    .welcome-bears { display:flex; align-items:center; gap:13px; font-size:2.15rem; margin-bottom:12px; }
+    .welcome-bears span:first-child { transform:rotate(-12deg); }
+    .welcome-bears span:last-child { transform:rotate(12deg) scaleX(-1); }
+    .bear-heart { color:#d9799c; font-size:1.5rem; animation:heartbeat 1.8s infinite; }
+    .question-caption { color:var(--muted); font-family:"Playfair Display",serif; font-style:italic; margin:15px 0 10px; }
+    .welcome-content .tiny-label { margin-bottom:16px; }
+    .welcome-content .welcome-heart { margin:18px 0 8px; }
+    @keyframes stageFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+    @keyframes teddyBob { 0%,100%{translate:0 0} 50%{translate:0 -7px} }
+    @keyframes contentPop { from{opacity:0;transform:translateY(15px) scale(.98)} to{opacity:1;transform:translateY(0) scale(1)} }
+    .welcome-sparkle { position:absolute; color:#e7a0b9; font-size:1.7rem; opacity:.7; animation:heartbeat 2.4s infinite; }
+    .sparkle-one { top:18%; left:13%; }
+    .sparkle-two { bottom:18%; right:13%; }
+    @media(max-width:480px) { .envelope-wrap{height:205px}.envelope{width:220px;height:145px}.teddy{font-size:2.8rem}.teddy-left{left:0}.teddy-right{right:0}.envelope-note{max-width:310px}.sparkle-one{left:7%}.sparkle-two{right:7%} }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating hearts are created by JavaScript -->
+
+  <!-- WELCOME SCREEN -->
+
+  <section class="welcome" id="home">
+    <div class="welcome-sparkle sparkle-one">✦</div>
+    <div class="welcome-sparkle sparkle-two">♡</div>
+
+    <div class="envelope-stage" id="envelopeStage">
+      <div class="tiny-label">A little something for you</div>
+      <p class="envelope-to">To my favourite girl ♡</p>
+
+      <div class="envelope-wrap">
+        <span class="teddy teddy-left" aria-hidden="true">🧸</span>
+        <div class="envelope" id="envelope" aria-hidden="true">
+          <div class="envelope-letter"><span>Open me, honey</span><b>♡</b></div>
+          <div class="envelope-back"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-seal">♡</div>
+        </div>
+        <span class="teddy teddy-right" aria-hidden="true">🧸</span>
+      </div>
+
+      <p class="envelope-note">I made a tiny something for someone very special.</p>
+      <button class="open-button" id="openEnvelope">Open your surprise ♡</button>
+      <div class="envelope-hint">psst... the little bears helped me make it 🧸</div>
+    </div>
+
+    <div class="welcome-content" id="welcomeContent" aria-hidden="true">
+      <div class="welcome-bears" aria-hidden="true"><span>🧸</span><span class="bear-heart">♡</span><span>🧸</span></div>
+      <div class="tiny-label">A little something for you</div>
+      <h1>For My Lil Princess</h1>
+      <p class="subtitle">
+        One year of being yours, two years of knowing you,
+        and a whole lifetime of memories still waiting for us.
+      </p>
+      <div class="welcome-heart">♡</div>
+      <p class="question-caption">Sooo... ready for your little surprise?</p>
+      <div class="choice-buttons" aria-label="A little question">
+        <button class="yes-button" id="yesButton">YES ♡</button>
+        <button class="no-button" id="noButton">NO</button>
+      </div>
+      <div class="scroll-hint">MADE WITH LOVE · SCROLL DOWN ↓</div>
+    </div>
+  </section>
+
+
+  <!-- INTRO PAGE AFTER YES -->
+  <section class="intro-page" id="introPage">
+    <div class="intro-heading">
+      <div class="section-label">A tiny part of our story</div>
+      <h2>For You, Honey ♡</h2>
+      <p>Three little cards. Three little pieces of us. Click each one to flip it. 💗</p>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip-card" tabindex="0" role="button" aria-label="Silly Moments card">
+        <div class="flip-card-inner">
+          <div class="flip-face flip-front">
+            <img src="memory1.png" alt="One of our silly moments">
+            <div class="flip-title">Silly Moments 😂</div>
+            <span class="flip-hint">Click to flip ♡</span>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="back-heart">😂💗</div><h3>Our silly little moments</h3>
+            <p>It's all the random, goofy moments with you that somehow become some of my favourite memories.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" tabindex="0" role="button" aria-label="A little card for you">
+        <div class="flip-card-inner">
+          <div class="flip-face flip-front no-image">
+            <div class="card-icon">💌</div><div class="flip-title">A Little Card For You</div><span class="flip-hint">Click to flip ♡</span>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="back-heart">🥹💗✨</div><h3>Honey...</h3>
+            <p>Honey, this year has been very chaotic, loving, and filled with so many different occasions. But the happiest thing of all was meeting you. I hope we'll celebrate our upcoming years just like this too. 🥹💗✨🌷🫶🏻</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" tabindex="0" role="button" aria-label="My lovely dear card">
+        <div class="flip-card-inner">
+          <div class="flip-face flip-front">
+            <img src="dummy.png" alt="My lovely dear">
+            <div class="flip-title">My Lovely Dear 💗</div><span class="flip-hint">Click to flip ♡</span>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="back-heart">🎀🌷</div><h3>My lil princess</h3>
+            <p>And then there's you. My honey, my cute dummy, and the girl who made this year so much more special. ♡</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="continue-wrap"><button class="continue-button" id="continueButton">Continue to my letter ♡</button></div>
+  </section>
+
+  <!-- THE LOVE LETTER -->
+
+  <main id="letter">
+    <div class="letter">
+
+      <!-- OUR FIRST MEETING -->
+
+      <section class="section">
+        <div class="section-label">Where it all began</div>
+
+        <h2>The silly girl who became <em>my everything</em></h2>
+
+        <p>
+          Remember the first time we met, my love?
+        </p>
+
+        <p>
+          I thought of you as this silly girl with such
+          a good personality. I had no idea that the girl
+          I had just met would eventually become one of
+          the most beautiful encounters of my life.
+        </p>
+
+        <div class="keepsake-image"><img src="sillygirl.png" alt="A sweet anime couple banner"></div>
+
+        <p>
+          I never expected that such a brief little
+          encounter would lead to so many happy moments,
+          so many memories, and a love that means this
+          much to me.
+        </p>
+
+        <p>
+          If someone had told me back then that the silly
+          girl I had just met would one day become my
+          favourite person, my sweetest thought, and the
+          one my heart would keep choosing, I don't think
+          I would've believed them.
+        </p>
+
+        <p>
+          I had no idea that a simple little meeting would
+          lead me to someone I'd want to share my happiest
+          moments with, someone I'd miss even on the most
+          ordinary days, and someone I'd dream of meeting
+          again and again, even after we've finally met
+          in person.
+        </p>
+
+        <p>
+          Funny how life works, isn't it, my love?
+        </p>
+
+        <p>
+          I met you without knowing how precious you'd
+          become to me. And now, if I could go back to
+          that very first moment, I'd smile knowing that
+          the silly girl in front of me would one day be
+          my honey, my lil princess, and the person I'd
+          wish for in all my tomorrows.
+        </p>
+
+        <p>
+          Of all the people I could've met, I'm so glad
+          life let me meet you.
+        </p>
+
+        <p>
+          And of all the little moments that brought us
+          here, that first meeting will always have a
+          special place in my heart.
+        </p>
+
+        <p class="center script">
+          Because it was the beginning of us. ♡
+        </p>
+      </section>
+
+
+      <!-- ANNIVERSARY DATE -->
+
+      <section class="section">
+        <div class="section-label">A day I'll always treasure</div>
+
+        <h2>Our little <em>forever</em> began</h2>
+
+        <div class="date-card">
+          <div class="date-top">The day we became us</div>
+
+          <div class="date-number">30</div>
+
+          <div class="date-month">November</div>
+
+          <div class="date-year">2026 · OUR FIRST ANNIVERSARY</div>
+        </div>
+
+        <div class="divider">♡</div>
+
+        <p class="center">
+          One year of us, baby. One year of having this
+          beautiful little relationship that I get to call
+          ours.
+        </p>
+
+        <p class="center">
+          And even though this is our first anniversary,
+          I hope it's only the first of many, many more.
+          I want to celebrate so many more dates with you,
+          until this day becomes just one of the countless
+          anniversaries we've shared.
+        </p>
+      </section>
+
+
+      <!-- THE LITTLE THINGS -->
+
+      <section class="section">
+        <div class="section-label">Little things I adore</div>
+
+        <h2>It's the little things, <em>honey</em></h2>
+
+        <p class="center">
+          You might not even realise how many little
+          things about you have found their way into
+          my heart.
+        </p>
+
+        <div class="flower-decor"><img src="flowers.gif" alt="Pink and blue flowers"></div>
+
+        <div class="little-things">
+
+          <div class="little-card">
+            <div class="emoji">🎀</div>
+            <h3>My lil princess</h3>
+            <p>
+              The sweetest girl who somehow became
+              such a big part of my world.
+            </p>
+          </div>
+
+          <div class="little-card">
+            <div class="emoji">🌷</div>
+            <h3>Your personality</h3>
+            <p>
+              That silly, lovely side of you that
+              made me want to know you more.
+            </p>
+          </div>
+
+          <div class="little-card">
+            <div class="emoji">💌</div>
+            <h3>Our little talks</h3>
+            <p>
+              The random conversations and tiny
+              moments that become memories.
+            </p>
+          </div>
+
+          <div class="little-card">
+            <div class="emoji">🧸</div>
+            <h3>My cute dummy</h3>
+            <p>
+              The one who can make an ordinary
+              day feel a little more special.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="divider">♡</div>
+
+        <p class="center">
+          And honestly, I could keep going forever.
+          There's just so much about you that I adore.
+        </p>
+      </section>
+
+
+      <!-- LONG DISTANCE -->
+
+      <section class="section">
+        <div class="section-label">Until I can hold your hand</div>
+
+        <h2>Even from <em>far away</em></h2>
+
+        <p>
+          I wish you were here with me, honey.
+        </p>
+
+        <p>
+          Sometimes the distance feels so unfair. There
+          are so many little things I'd love to do with
+          you, so many moments when I wish I could simply
+          be beside you instead of looking at a screen.
+        </p>
+
+        <p>
+          I want to see your smile in person, hear your
+          voice without a phone between us, and spend
+          ordinary days with you. I want the simple
+          things that we can't always have right now.
+        </p>
+
+        <p>
+          But even with all these miles between us,
+          I'm grateful that I get to love you.
+        </p>
+
+        <div class="keepsake-image"><img src="ocean.png" alt="Ocean-themed quote keepsake"></div>
+
+        <div class="quote">
+          One day, the distance between us will be
+          nothing more than a memory of how far we
+          came to finally be together.
+        </div>
+
+        <p>
+          Until that day comes, let's keep going, my
+          baby. Let's keep growing, learning, and
+          choosing each other while we work towards
+          the life we've talked about.
+        </p>
+
+        <p class="center script">
+          One day, it'll be us. ♡
+        </p>
+      </section>
+
+
+      <!-- OUR FUTURE -->
+
+      <section class="section">
+        <div class="section-label">A little dream of mine</div>
+
+        <h2>All the tomorrows I want <em>with you</em></h2>
+
+        <p>
+          I think about our future a lot, you know.
+        </p>
+
+        <p>
+          About us finishing our studies, getting into
+          college, working towards our dreams, and
+          eventually building a life where we don't
+          have to miss each other from so far away.
+        </p>
+
+        <p>
+          I imagine all the things we'll finally get
+          to do together. The places we'll visit, the
+          food we'll try, the silly arguments we'll
+          laugh about later, and the peaceful little
+          moments when we'll just be happy to have
+          each other nearby.
+        </p>
+
+        <p>
+          I want to be there for your dreams, too.
+          I want to see you do the things you love,
+          support you when things get difficult, and
+          celebrate every little victory with you.
+        </p>
+
+        <p>
+          We still have so much growing to do, so much
+          to learn, and so many things waiting for us.
+          We don't have to have everything figured out
+          right now. We can take things one step at a
+          time, together.
+        </p>
+
+        <div class="divider">♡</div>
+
+        <p class="center">
+          And when I imagine those future days,
+          there's one thing I keep hoping for:
+        </p>
+
+        <p class="center script">
+          I hope you're there with me.
+        </p>
+      </section>
+
+
+      <!-- GRATITUDE -->
+
+      <section class="section">
+        <div class="section-label">Something I want you to know</div>
+
+        <h2>I'm grateful for <em>you</em></h2>
+
+        <p>
+          My baby, I'm genuinely so grateful that I met
+          you. Out of all the people in this world, our
+          paths crossed, and somehow we became this
+          little story of ours.
+        </p>
+
+        <p>
+          Thank you for being the girl who came into
+          my life and made it so much more meaningful.
+          Thank you for the memories we've made, the
+          affection you've given me, and all the moments
+          that have made me smile because of you.
+        </p>
+
+        <p>
+          I know we're not perfect. We're two people
+          who are still learning about each other and
+          figuring things out. There will be days when
+          things are difficult, when we misunderstand
+          each other, or when life gets in the way.
+        </p>
+
+        <p>
+          But I hope we keep learning how to understand
+          each other better. I hope we keep being honest,
+          patient, and kind to one another. I hope we
+          remember that we're on the same side, even
+          when we're having a difficult day.
+        </p>
+
+        <p>
+          I don't need every day to be perfect, honey.
+          I just hope we keep making little memories,
+          keep talking, keep growing, and keep finding
+          our way back to each other.
+        </p>
+
+        <p class="center script">
+          I'm so glad I have you, my love. ♡
+        </p>
+      </section>
+
+
+      <!-- A LITTLE PROMISE -->
+
+      <section class="section">
+        <div class="section-label">From my heart to yours</div>
+
+        <h2>My promise to <em>you</em></h2>
+
+        <div class="keepsake-image"><img src="promise.png" alt="Pink and blue couple illustration"></div>
+
+        <p>
+          I can't promise that life will always be easy.
+          I can't promise that we'll never have a bad
+          day or that everything will go exactly as
+          we imagine.
+        </p>
+
+        <p>
+          But I can promise that what we have means
+          so much to me, and I'll keep trying to be
+          someone who loves you with care, patience,
+          honesty, and understanding.
+        </p>
+
+        <p>
+          I'll keep cheering for you, listening to you,
+          laughing with you, and dreaming about the
+          little life we hope to build one day.
+        </p>
+
+        <p>
+          And no matter how much time passes, I want
+          you to know that my love isn't just about
+          the exciting moments. It's also about the
+          ordinary days, the quiet conversations, and
+          all the little ways we show up for each other.
+        </p>
+
+        <div class="quote">
+          I want to keep choosing you, not just on
+          our happiest days, but through all the
+          ordinary days that make up our life.
+        </div>
+
+        <p class="center">
+          So here's to us, my honey. To everything
+          we've shared, everything we're learning,
+          and everything we still have ahead of us.
+        </p>
+      </section>
+
+
+      <!-- FINAL LOVE LETTER -->
+
+      <section class="section final-section">
+        <div class="section-label">And finally...</div>
+
+        <h2>My one and only</h2>
+
+        <div class="divider">♡</div>
+
+        <p class="final-message">
+          No matter how much time passes, I'll keep
+          choosing you, even when others don't.
+          And no matter what happens, I would still
+          love you the way you love me.
+        </p>
+
+        <br>
+
+        <p class="final-message">
+          You're my honey, my lil princess, my cute
+          dummy, and the girl who turned a simple
+          meeting into one of the most beautiful
+          parts of my life.
+        </p>
+
+        <br>
+
+        <p class="final-message">
+          I hope we spend the upcoming years happily,
+          face life's challenges together, and make
+          it through the distance until we finally
+          get to meet and hold each other close.
+        </p>
+
+        <br>
+
+        <p class="final-message">
+          I'll do all the things I couldn't do while
+          being so far away. We'll make the memories
+          we've been waiting for, and hopefully,
+          one day, we'll look back at this little
+          website and smile at how far we've come.
+        </p>
+
+        <br>
+
+        <p class="final-message">
+          I'm so grateful to have such a graceful
+          girl in my life — my girlfriend now,
+          and maybe my wife in the future.
+          (Don't worry, honey. You're mine. ♡)
+        </p>
+
+        <br>
+
+        <p class="final-message">
+          I love you so, so much, my baby.
+          More than this little page could ever say.
+        </p>
+
+        <div class="cat-ending"><img src="cats.png" alt="Two cats under a starry sky"></div>
+
+        <div class="divider">♡</div>
+
+        <p class="script">
+          Happy First Anniversary
+        </p>
+
+        <p class="signature">
+          Forever your dumbo ♡
+        </p>
+
+        <p style="margin-top: 28px; font-size: 0.8rem; color: #b98b9c;">
+          One year down, so many more to go.
+        </p>
+
+      </section>
+
+    </div>
+  </main>
+
+
+  <footer>
+    MADE WITH ALL MY LOVE, JUST FOR YOU ♡
+  </footer>
+
+
+  <script>
+    const envelopeStage = document.getElementById("envelopeStage");
+    const welcomeContent = document.getElementById("welcomeContent");
+    const openEnvelopeButton = document.getElementById("openEnvelope");
+
+    openEnvelopeButton.addEventListener("click", () => {
+      const home = document.getElementById("home");
+      home.classList.add("opened");
+      openEnvelopeButton.disabled = true;
+      openEnvelopeButton.textContent = "A little surprise for you ♡";
+      setTimeout(() => {
+        envelopeStage.style.display = "none";
+        welcomeContent.classList.add("show");
+        welcomeContent.setAttribute("aria-hidden", "false");
+      }, 1050);
+    });
+
+    const yesButton = document.getElementById("yesButton");
+    const noButton = document.getElementById("noButton");
+    const introPage = document.getElementById("introPage");
+    const letter = document.getElementById("letter");
+    const continueButton = document.getElementById("continueButton");
+
+    function moveNoButton() {
+      const padding = 20;
+      const maxX = Math.max(padding, window.innerWidth - noButton.offsetWidth - padding);
+      const maxY = Math.max(padding, window.innerHeight - noButton.offsetHeight - padding);
+      const x = padding + Math.random() * Math.max(0, maxX - padding);
+      const y = padding + Math.random() * Math.max(0, maxY - padding);
+      noButton.style.position = "fixed";
+      noButton.style.left = x + "px";
+      noButton.style.top = y + "px";
+      noButton.style.zIndex = "9999";
+      noButton.style.transform = "rotate(" + ((Math.random() * 12) - 6) + "deg)";
+    }
+
+    noButton.addEventListener("mouseenter", moveNoButton);
+    noButton.addEventListener("touchstart", (event) => { event.preventDefault(); moveNoButton(); }, { passive:false });
+
+    yesButton.addEventListener("click", () => {
+      introPage.classList.add("show");
+      yesButton.disabled = true;
+      yesButton.style.opacity = "0.7";
+      introPage.scrollIntoView({ behavior:"smooth", block:"start" });
+    });
+
+    continueButton.addEventListener("click", () => {
+      letter.classList.add("show");
+      letter.scrollIntoView({ behavior:"smooth", block:"start" });
+    });
+
+    document.querySelectorAll(".flip-card").forEach((card) => {
+      function flipCard() { card.classList.toggle("flipped"); }
+      card.addEventListener("click", flipCard);
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); flipCard(); }
+      });
+    });
+
+
+    // Reveal each section as it enters the screen.
+
+    const sections = document.querySelectorAll(".section");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries, currentObserver) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12
+        }
+      );
+
+      sections.forEach((section) => {
+        observer.observe(section);
+      });
+    } else {
+      sections.forEach((section) => {
+        section.classList.add("visible");
+      });
+    }
+
+
+    // Create soft floating hearts in the background.
+
+    function createHeart() {
+      const heart = document.createElement("div");
+
+      heart.classList.add("heart");
+      heart.textContent = Math.random() > 0.5 ? "♡" : "♥";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (12 + Math.random() * 22) + "px";
+      heart.style.animationDuration = (9 + Math.random() * 9) + "s";
+
+      document.body.appendChild(heart);
+
+      heart.addEventListener("animationend", () => {
+        heart.remove();
+      });
+    }
+
+    // Keep the background gentle, not too crowded.
+
+    setInterval(createHeart, 900);
+  </script>
+
+</body>
+</html>
